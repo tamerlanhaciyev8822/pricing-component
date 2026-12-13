@@ -26,7 +26,3 @@ Frontend Mentor-un [Pricing component with toggle](https://www.frontendmentor.io
 - `data-*` atributlarında məlumat saxlayıb JS-də `dataset` ilə oxumaq
 - `role="switch"` və `aria-checked` ilə əlçatan toggle düzəltmək
 - CSS-də atribut selektoru ilə elementin vəziyyətinə görə stil vermək
-
-## AI istifadəsi
-
-Kodun hazırlanmasında AI köməkçisindən (Claude) istifadə olunub.
