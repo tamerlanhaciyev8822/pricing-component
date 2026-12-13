@@ -1,0 +1,238 @@
+:root {
+  --gradient: linear-gradient(135deg, hsl(237, 73%, 79%), hsl(238, 63%, 64%));
+  --accent: hsl(238, 63%, 64%);
+  --blue-50: hsl(240, 78%, 98%);
+  --gray-650: hsl(233, 13%, 49%);
+  --gray-700: hsl(232, 13%, 33%);
+  --line: hsl(240, 8%, 85%);
+  --white: hsl(0, 0%, 100%);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Mobil dizayn əsasdır, böyük ekran üçün aşağıda media query var */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 4rem 1.5rem 1rem;
+  font-family: "Montserrat", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gray-650);
+  background-color: var(--blue-50);
+  background-image: url("./bg-top.svg");
+  background-repeat: no-repeat;
+  background-position: top -36px right -195px;
+}
+
+.pricing {
+  width: 100%;
+  max-width: 350px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+h1 {
+  font-size: 2rem;
+  line-height: 2.5rem;
+}
+
+/* Toggle */
+.billing {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2.4375rem;
+}
+
+.billing span {
+  opacity: 0.5;
+}
+
+.toggle {
+  position: relative;
+  width: 56px;
+  height: 32px;
+  border: none;
+  border-radius: 16px;
+  background: var(--gradient);
+  cursor: pointer;
+}
+
+/* toggle-ın ağ dairəsi */
+.toggle::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--white);
+  transition: transform 0.2s;
+}
+
+.toggle[aria-checked="true"]::after {
+  transform: translateX(24px);
+}
+
+.toggle:hover {
+  opacity: 0.5;
+}
+
+/* Kartlar */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: 5rem;
+}
+
+.card {
+  padding: 2rem 1.8125rem 1.875rem;
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow: 0 1rem 2.5rem hsla(238, 63%, 64%, 0.12);
+}
+
+.card h2 {
+  font-size: 1.125rem;
+  line-height: 1.5rem;
+}
+
+.price {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  margin-bottom: 1.375rem;
+  color: var(--gray-700);
+}
+
+.currency {
+  font-size: 2.5rem;
+}
+
+.amount {
+  font-size: 4.5rem;
+  line-height: 5.5rem;
+  letter-spacing: -0.125rem;
+}
+
+ul {
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+li {
+  padding: 1rem 0;
+  line-height: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Düymələr */
+.btn {
+  display: block;
+  margin-top: 2rem;
+  padding: 0.8125rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: linear-gradient(90deg, hsl(237, 73%, 79%), var(--accent));
+  background-origin: border-box;
+  color: var(--white);
+  font-size: 0.8125rem;
+  line-height: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: transparent;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Ortadakı kart */
+.card-featured {
+  background: var(--gradient);
+  color: var(--white);
+}
+
+.card-featured .price {
+  color: var(--white);
+}
+
+.card-featured ul,
+.card-featured li {
+  border-color: hsla(0, 0%, 100%, 0.3);
+}
+
+.card-featured .btn {
+  background: var(--white);
+  color: var(--accent);
+}
+
+.card-featured .btn:hover,
+.card-featured .btn:focus-visible {
+  background: transparent;
+  border-color: var(--white);
+  color: var(--white);
+}
+
+/* klaviatura ilə gəzəndə fokus görünsün */
+.toggle:focus-visible,
+.btn:focus-visible,
+.attribution a:focus-visible {
+  outline: 3px solid var(--gray-700);
+  outline-offset: 3px;
+}
+
+.attribution {
+  margin-top: auto;
+  padding-top: 2rem;
+  text-align: center;
+  font-size: 0.6875rem;
+}
+
+.attribution a {
+  color: hsl(228, 45%, 44%);
+}
+
+/* Desktop */
+@media (min-width: 1100px) {
+  body {
+    padding-top: 4.4375rem;
+    background-image: url("./bg-top.svg"), url("./bg-bottom.svg");
+    background-position: top right, bottom left;
+    background-repeat: no-repeat, no-repeat;
+  }
+
+  .pricing {
+    max-width: 1050px;
+  }
+
+  .cards {
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+    margin-top: 4rem;
+  }
+
+  .card {
+    flex: 1;
+  }
+
+  .card-featured {
+    padding-top: 3.5rem;
+    padding-bottom: 3.3125rem;
+  }
+}
